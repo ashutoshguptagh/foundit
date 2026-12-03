@@ -1,223 +1,158 @@
-# FoundIt --- Full Project AI Prompts
+# QwikQueue -- Antigravity Competition Prompts
 
-Use these prompts in Antigravity, Cursor, or another AI coding
-assistant. Run them one at a time from the FoundIt project root. Review
-the proposed changes and test before accepting them.
+Use these three prompts in sequence to demonstrate the development of
+QwikQueue: backend implementation, Supabase integration, and
+production-readiness checks.
 
 ------------------------------------------------------------------------
 
-## Prompt 1 --- Build and Complete the Full FoundIt Application
+## Prompt 1 -- Build the Backend
+
+You are a senior Python FastAPI backend developer.
+
+Build the backend for my project **QwikQueue -- Smart Queue Management
+System**.
+
+### Technology Stack
+
+-   Python FastAPI
+-   REST APIs
+-   Supabase PostgreSQL
+-   Supabase Authentication
+-   Python Supabase SDK
+
+### Requirements
+
+First inspect my existing project directory. Do not overwrite or delete
+existing working code.
+
+Implement the essential backend features:
+
+1.  Authentication APIs for admin registration, login, logout and
+    profile.
+2.  Queue token generation with customer name, service type, token
+    number and status.
+3.  Token statuses: `waiting`, `serving`, `completed` and `skipped`.
+4.  APIs to fetch waiting tokens, call the next token and update token
+    status.
+5.  Customer API to check token status without login.
+6.  Dashboard statistics for total, waiting, serving and completed
+    tokens.
+7.  Service management APIs.
+
+Organize the backend using this structure:
 
 ``` text
-You are a senior full-stack developer. Work on my existing project named FoundIt, a campus Lost and Found web application.
-
-Before changing anything:
-1. Read the root README.md and AGENTS.md if present.
-2. Inspect the existing frontend and backend structure and understand the current implementation.
-3. Keep existing working functionality. Do not rewrite the project unnecessarily.
-4. If a required feature is already implemented, verify it and improve only if needed.
-
-Required technology stack:
-- Frontend: HTML5, CSS3, Vanilla JavaScript only.
-- Backend: Node.js, Express.js.
-- Database: MongoDB Atlas with Mongoose.
-- Authentication: JWT and bcryptjs.
-- Image upload: Multer during development.
-- Do not use React, Angular, Vue, or a frontend framework.
-- Avoid unnecessary dependencies.
-
-Implement or complete the following:
-
-STUDENT FEATURES
-- Student registration and login with validation.
-- Student dashboard with summary counts and recent activity/listings.
-- Create LOST and FOUND listings with title, description, category, location, date, and optional image.
-- Browse active listings with search and filters for type/category.
-- Item details page.
-- Submit a claim request with a message.
-- My Claims page showing claim status.
-- Prevent users from claiming their own listings.
-- Prevent duplicate claims for the same item by the same user.
-
-ADMIN FEATURES
-- Separate protected admin dashboard.
-- Admin summary counts for users, listings, lost/found items, and pending claims.
-- View, search, and manage item listings.
-- View registered users.
-- Review claims and approve or reject them.
-- When a claim is approved, mark the item as claimed and reject other pending claims for that item.
-- Only authorized admin users can access admin APIs and pages.
-
-BACKEND
-- Use clear routes, controllers, models, and middleware.
-- Validate request data and handle errors consistently.
-- Use secure password hashing and JWT authentication.
-- Ensure public registration cannot assign the admin role.
-- Use environment variables for secrets and database configuration.
-- Keep API responses consistent and understandable.
-
-FRONTEND
-- Maintain a clean, modern, responsive campus-oriented UI.
-- Make all pages work on desktop, tablet, and mobile.
-- Use accessible labels, keyboard-friendly controls, loading states, empty states, and user-friendly error messages.
-- Ensure navigation and links work across all pages.
-- Keep API calls centralized in the existing API helper if available.
-
-DELIVERABLES
-- Implement changes in the existing files and create only necessary files.
-- Update README.md with accurate setup instructions and API documentation.
-- Update AGENTS.md if present so it reflects the actual architecture and features.
-- Do not claim a feature is complete unless you implemented and verified it.
-- At the end, summarize changed files, completed features, setup commands, and any remaining work.
+backend/
+  app/
+    main.py
+    config.py
+    database.py
+    auth.py
+    dependencies.py
+    routers/
+      auth.py
+      tokens.py
+      dashboard.py
+      services.py
+  requirements.txt
+  .env.example
+  README.md
 ```
+
+Keep the implementation simple, beginner-friendly and modular.
+
+Add input validation, error handling, CORS configuration and Swagger
+documentation.
+
+Do not add unnecessary features such as payments, WhatsApp or AI.
+
+Implement the core backend first. Do not claim anything is tested unless
+you actually test it.
 
 ------------------------------------------------------------------------
 
-## Prompt 2 --- Full Project Audit, Testing, and Bug Fixing
+## Prompt 2 -- Connect Supabase Database
 
-``` text
-Act as a senior QA engineer and full-stack debugging specialist for my FoundIt project.
+Now integrate my existing QwikQueue FastAPI backend with Supabase
+PostgreSQL and Supabase Authentication.
 
-First read README.md and AGENTS.md if present. Inspect the actual codebase before making changes. Do not assume the project structure or invent files.
+First inspect the existing backend and reuse the working code. Do not
+rebuild the project from scratch or overwrite working features.
 
-Project stack:
-- HTML, CSS, Vanilla JavaScript
-- Node.js and Express
-- MongoDB Atlas and Mongoose
-- JWT and bcryptjs
-- Multer for development image uploads
+### Requirements
 
-Perform a complete end-to-end audit:
+1.  Connect FastAPI to Supabase using environment variables.
+2.  Create the required PostgreSQL tables:
+    -   `admin_profiles`
+    -   `services`
+    -   `queue_tokens`
+3.  Add primary keys, foreign keys, constraints and indexes.
+4.  Implement secure Supabase JWT verification using JWKS.
+5.  Protect all admin-only APIs.
+6.  Allow customers to generate queue tokens without registration.
+7.  Generate unique token numbers for each organization and date.
+8.  Prevent duplicate token numbers using database constraints and safe
+    transaction logic.
+9.  Store all queue data permanently in Supabase.
+10. Implement proper database error handling.
 
-1. FRONTEND
-- Check every HTML page, navigation link, form, button, and script reference.
-- Check responsive layouts at widths around 320px, 375px, 390px, 430px, tablet, and desktop.
-- Check for console errors, broken routes, missing elements, and incorrect API calls.
-- Verify validation, loading indicators, empty states, and error messages.
-- Check that mobile cards are compact and the mobile menu button is aligned to the left if this design is already required.
+Create the SQL schema and Supabase setup instructions.
 
-2. AUTHENTICATION AND AUTHORIZATION
-- Test registration, login, logout, and current-user retrieval.
-- Verify password hashing and JWT handling.
-- Confirm students cannot access admin APIs.
-- Confirm public registration cannot create admin accounts.
-- Check token expiry and invalid-token handling.
+Use `.env` for credentials and update `.env.example` with placeholder
+values.
 
-3. ITEMS AND CLAIMS
-- Test creating LOST and FOUND items.
-- Test listing, searching, filtering, item details, and image upload.
-- Test claim submission and My Claims.
-- Verify users cannot claim their own item.
-- Verify duplicate claims are blocked.
-- Test admin approval and rejection.
-- Verify approval marks the item as claimed and rejects other pending claims.
-- Check deletion permissions and invalid item IDs.
+Never expose the Supabase service role key in frontend code or API
+responses.
 
-4. DATABASE AND API
-- Inspect Mongoose schemas, validation, indexes, and relationships.
-- Check missing fields, invalid input, duplicate email, and database connection failures.
-- Verify environment variables are handled safely.
-- Check API status codes and error responses.
-- Check CORS and production configuration.
+Make sure the existing API structure remains compatible with a plain
+HTML, CSS and JavaScript frontend.
 
-5. SECURITY AND DEPLOYMENT READINESS
-- Look for hardcoded secrets, unsafe role assignment, exposed credentials, and sensitive data in responses.
-- Check file upload type/size validation.
-- Check path handling and authorization for uploaded files.
-- Identify limitations of local uploads on ephemeral hosting.
-- Do not expose `.env` or credentials in logs or commits.
-
-Make fixes for confirmed problems while preserving the existing architecture and UI. Do not perform unrelated redesigns or add large dependencies without a clear reason.
-
-Run available tests, linting, and build checks. If a test cannot be run because credentials, external services, or configuration are unavailable, state that clearly and provide the exact manual test steps.
-
-At the end provide:
-- Bugs found and fixed
-- Files changed
-- Tests run and results
-- Remaining risks or manual checks
-- A concise acceptance checklist for student and admin workflows
-```
+Test the database connection, authentication and token generation after
+integration.
 
 ------------------------------------------------------------------------
 
-## Prompt 3 --- Production Deployment and Final Project Preparation
+## Prompt 3 -- Production Readiness & Testing
 
-``` text
-Act as a senior DevOps and application security engineer. Prepare my existing FoundIt project for a reliable production deployment without changing its technology stack.
+Now make my existing QwikQueue Smart Queue Management System backend
+production-ready.
 
-Read README.md and AGENTS.md first. Inspect the real project and deployment configuration before editing.
+First inspect the complete existing project, database schema and current
+implementation.
 
-Project stack:
-- Frontend: HTML, CSS, Vanilla JavaScript
-- Backend: Node.js, Express
-- Database: MongoDB Atlas with Mongoose
-- Authentication: JWT and bcryptjs
-- Image upload: currently Multer/local uploads unless the project has already been changed
+Do not rewrite working code. Fix only actual issues and missing
+requirements.
 
-Deployment target:
-- Frontend may be deployed to Netlify, Vercel, or another static hosting provider.
-- Node.js backend may be deployed to Render or another Node hosting provider.
-- MongoDB Atlas is the database.
+Perform the following tasks:
 
-Tasks:
+1.  Review all authentication and authorization flows.
+2.  Verify Supabase JWT validation and token expiration handling.
+3.  Check that all admin APIs are properly protected.
+4.  Review database constraints and token number concurrency.
+5.  Validate all request and response models.
+6.  Add proper HTTP status codes and meaningful error messages.
+7.  Review CORS, environment variables and secret handling.
+8.  Ensure no credentials or service role keys are committed.
+9.  Add a health check API.
+10. Review API documentation and README.
+11. Test admin registration, login and protected endpoints.
+12. Test customer token generation and status checking.
+13. Test calling next token, completing and skipping tokens.
+14. Test dashboard statistics.
+15. Test relevant failure cases and fix bugs discovered during testing.
 
-1. PRODUCTION CONFIGURATION
-- Ensure the backend listens on process.env.PORT and on an appropriate host.
-- Verify npm start and npm run dev scripts.
-- Separate local and production environment configuration.
-- Ensure frontend API base URL can be configured for production.
-- Ensure no localhost API URL is hardcoded in production code.
-- Configure CORS using explicit allowed origins from environment variables.
-- Support the deployed frontend origin and local development origins without allowing unintended origins.
+Prepare the project for deployment on a suitable Python hosting
+platform.
 
-2. SECRETS AND DATABASE
-- Use environment variables for MongoDB URI, JWT secret, and admin seed credentials.
-- Verify `.env` is excluded from Git.
-- Provide a safe `.env.example` with placeholders only.
-- Confirm the backend connects to the intended database name.
-- Do not print or expose secrets.
-- Do not delete or migrate existing database records without explicit approval.
+Provide: - Final project structure - Updated `requirements.txt` -
+`.env.example` - Supabase SQL setup - Local development instructions -
+Production deployment instructions
 
-3. IMAGE STORAGE
-- Review current Multer upload handling.
-- Explain whether uploaded files persist on the selected host.
-- If local storage is ephemeral, prepare a clean storage abstraction for a cloud object/image storage provider, but do not invent API keys or make external account changes.
-- Validate file type and size.
-- Store image URLs/paths safely in MongoDB.
+Run the available tests and verify the application starts successfully.
 
-4. DEPLOYMENT DOCUMENTATION
-- Update README.md with exact build/start commands based on the actual package.json.
-- Document environment variables for frontend and backend.
-- Document CORS setup, MongoDB Atlas Network Access, and deployment steps.
-- Add health-check guidance if a health endpoint exists or can be safely added.
-- Document free-tier limitations such as service sleeping, cold starts, and ephemeral filesystem where relevant.
+At the end, provide a concise report of implemented features, tests
+passed, remaining issues and deployment requirements.
 
-5. FINAL VALIDATION
-- Check frontend production API URL.
-- Check backend start command.
-- Check CORS configuration.
-- Check environment variable names match the code.
-- Verify deployment does not require secrets in source code.
-- Run tests and available build checks.
-
-Do not claim deployment is live unless you actually deploy it with authorized tools. Do not commit secrets or modify production data.
-
-At the end, provide:
-- Exact deployment settings for the selected hosting configuration
-- Environment variable names (values must remain private)
-- Files changed
-- Validation results
-- Remaining manual steps the project owner must perform
-```
-
-------------------------------------------------------------------------
-
-## How to use
-
-1.  Save this file as `prompts.md` in the FoundIt project root, beside
-    `README.md`.
-2.  Open the project in Antigravity.
-3.  Run Prompt 1 first, then Prompt 2, then Prompt 3.
-4.  Review changes and test the application after each prompt.
-5.  Keep `README.md` and `AGENTS.md` updated as the project changes.
+Do not claim the project is production-ready unless the relevant checks
+have actually been completed.
