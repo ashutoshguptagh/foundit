@@ -1,6 +1,8 @@
 # FoundIt --- Campus Lost & Found
 
 🌐 Live Demo: https://foundit-52mu.onrender.com
+
+Screenshots:
 <img width="1900" height="870" alt="image" src="https://github.com/user-attachments/assets/58fba26a-9bc7-451c-a7d7-700e5ddd93b9" />
 
 <img width="1896" height="867" alt="image" src="https://github.com/user-attachments/assets/1461ce12-e905-44ea-bd11-f534a230942b" />
